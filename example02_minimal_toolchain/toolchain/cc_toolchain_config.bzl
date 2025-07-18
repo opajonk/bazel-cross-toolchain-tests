@@ -53,11 +53,11 @@ def _impl(ctx):
         ),
         tool_path(
             name = "objdump",
-            path = "/usr/bin/x86_64-linux-gnu-objdump*",
+            path = "/usr/bin/x86_64-linux-gnu-objdump",
         ),
         tool_path(
             name = "strip",
-            path = "/usr/bin/x86_64-linux-gnu-strip*",
+            path = "/usr/bin/x86_64-linux-gnu-strip",
         ),
     ]
 

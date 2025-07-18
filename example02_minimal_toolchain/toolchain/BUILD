@@ -7,7 +7,7 @@ filegroup(name = "empty") # this hack avoids specifying a real filegroup; it is 
 
 cc_toolchain(
     name = "clang_toolchain",
-    toolchain_identifier = "linux_x86_64-toolchain",
+    toolchain_identifier = "linux_aarch64-toolchain",
     toolchain_config = ":clang_toolchain_config",
     all_files = ":empty",
     compiler_files = ":empty",
@@ -19,7 +19,7 @@ cc_toolchain(
 )
 
 toolchain(
-    name = "cc_toolchain_with_clang_20",
+    name = "cc_toolchain_gcc_aarch64",
     toolchain = ":clang_toolchain",
     toolchain_type = "@bazel_tools//tools/cpp:toolchain_type",
     exec_compatible_with = [
