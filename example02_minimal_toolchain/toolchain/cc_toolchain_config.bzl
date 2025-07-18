@@ -9,6 +9,16 @@ load("@bazel_tools//tools/cpp:cc_toolchain_config_lib.bzl",
     "tool_path",
 )
 
+all_cpp_compile_actions = [
+    ACTION_NAMES.cpp_compile,
+    ACTION_NAMES.linkstamp_compile,
+    ACTION_NAMES.cpp_header_parsing,
+    ACTION_NAMES.cpp_module_compile,
+    ACTION_NAMES.cpp_module_codegen,
+    ACTION_NAMES.clif_match,
+    ACTION_NAMES.lto_backend,
+]
+
 all_link_actions = [
     ACTION_NAMES.cpp_link_executable,
     ACTION_NAMES.cpp_link_dynamic_library,
@@ -51,23 +61,49 @@ def _impl(ctx):
         ),
     ]
 
+    compiler_flags = [
+        "-std=c++17",
+        "-stdlib=libc++",
+        "-fuse-ld=lld",
+    ]
+
+    default_compile_flags_feature = feature(
+        name = "default_compile_flags",
+        enabled = True,
+        flag_sets = [
+            flag_set(
+                actions = all_cpp_compile_actions,
+                flag_groups = [
+                    flag_group(
+                        flags = compiler_flags,
+                    ),
+                ]
+            )
+        ],
+    )
+    
+    linker_flags = [
+        "-stdlib=libc++",
+        "-fuse-ld=lld",
+        "-lc++",
+    ]
+
+    default_link_flags_feature = feature(
+        name = "default_link_flags",
+        enabled = True,
+        flag_sets = [
+            flag_set(
+                actions = all_link_actions,
+                flag_groups = [
+                    flag_group(flags = linker_flags),
+                ],
+            ),
+        ],
+    )
+
     features = [
-        feature(
-            name = "default_linker_flags",
-            enabled = True,
-            flag_sets = [
-                flag_set(
-                    actions = all_link_actions,
-                    flag_groups = ([
-                        flag_group(
-                            flags = [
-                                "-lstdc++",
-                            ],
-                        ),
-                    ]),
-                ),
-            ],
-        ),
+        default_compile_flags_feature,
+        default_link_flags_feature,
     ]
 
     return cc_common.create_cc_toolchain_config_info(
@@ -75,6 +111,7 @@ def _impl(ctx):
         features = features,
         cxx_builtin_include_directories = [
             "/usr/lib/llvm-20/lib/clang/20/include",
+            "/usr/lib/llvm-20/include/c++/v1",
             "/usr/include",
         ],
         toolchain_identifier = "clang-k8-toolchain",

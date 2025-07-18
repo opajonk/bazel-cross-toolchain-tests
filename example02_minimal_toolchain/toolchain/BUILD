@@ -1,14 +1,14 @@
 load("@rules_cc//cc/toolchains:cc_toolchain.bzl", "cc_toolchain")
 load(":cc_toolchain_config.bzl", "cc_toolchain_config")
 
-cc_toolchain_config(name = "linux_x86_64_toolchain_config")
+cc_toolchain_config(name = "clang_toolchain_config")
 
 filegroup(name = "empty") # this hack avoids specifying a real filegroup; it is used to satisfy the cc_toolchain requirements
 
 cc_toolchain(
-    name = "linux_x86_64_toolchain",
+    name = "clang_toolchain",
     toolchain_identifier = "linux_x86_64-toolchain",
-    toolchain_config = ":linux_x86_64_toolchain_config",
+    toolchain_config = ":clang_toolchain_config",
     all_files = ":empty",
     compiler_files = ":empty",
     dwp_files = ":empty",
@@ -19,8 +19,8 @@ cc_toolchain(
 )
 
 toolchain(
-    name = "cc_toolchain_for_linux_x86_64",
-    toolchain = ":linux_x86_64_toolchain",
+    name = "cc_toolchain_with_clang_20",
+    toolchain = ":clang_toolchain",
     toolchain_type = "@bazel_tools//tools/cpp:toolchain_type",
     exec_compatible_with = [
         "@platforms//cpu:x86_64",
