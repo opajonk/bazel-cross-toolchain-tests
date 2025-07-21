@@ -1,4 +1,4 @@
-"""Starlark configuration for a minimal C++ toolchain using Clang."""
+"""Starlark configuration for a cross-compilation C++ toolchain."""
 
 load("@rules_cc//cc/common:cc_common.bzl","cc_common")
 load("@bazel_tools//tools/build_defs/cc:action_names.bzl", "ACTION_NAMES")
