@@ -115,7 +115,7 @@ def _impl(ctx):
         target_system_name = "aarch64-linux-gnu",
         target_cpu = "aarch64",
         target_libc = "unknown",
-        compiler = "clang",
+        compiler = "gcc",
         abi_version = "unknown",
         abi_libc_version = "unknown",
         tool_paths = tool_paths,
